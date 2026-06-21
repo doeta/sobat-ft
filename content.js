@@ -119,15 +119,21 @@ async function executeFormSequence() {
     console.log(`[BOT] Awaiting Cloudflare verification for ${CONFIG.DELAY_CLOUDFLARE_MS}ms...`);
     await new Promise(resolve => setTimeout(resolve, CONFIG.DELAY_CLOUDFLARE_MS));
 
-    console.log("[BOT] Triggering initial form submission...");
-    const submitBtn = document.querySelector(SELECTORS.BTN_SUBMIT_FORM);
+    console.log("[BOT] Triggering form submission...");
+    const form = document.querySelector("#reg_ddart_covid");
     
-    if (submitBtn) {
-        submitBtn.click();
-        console.log("[BOT] Monitoring DOM for CAPTCHA modal appearance...");
-        monitorCaptchaModal();
+    if (form) {
+        console.log("[BOT] Bypassing CAPTCHA modal and submitting directly...");
+        form.submit();
+        console.log("[BOT] Sequence completed successfully.");
     } else {
-        console.error("[BOT] Error: Initial submit button not found.");
+        console.error("[BOT] Error: Form not found. Fallback to button click.");
+        const submitBtn = document.querySelector(SELECTORS.BTN_SUBMIT_FORM);
+        if (submitBtn) {
+            submitBtn.click();
+            console.log("[BOT] Monitoring DOM for CAPTCHA modal appearance...");
+            monitorCaptchaModal();
+        }
     }
 }
 
