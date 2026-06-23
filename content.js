@@ -223,9 +223,7 @@ async function executeFormSequence() {
   }
 
   if (!locationDropdown || locationDropdown.options.length <= 1) {
-    console.error(
-      "[BOT] Dropdown empty/not found. Refreshing...",
-    );
+    console.log("[BOT] Dropdown lokasi belum tersedia. Me-refresh halaman...");
     setTimeout(() => window.location.reload(), CONFIG.REFRESH_INTERVAL_MS);
     return;
   }
@@ -241,7 +239,7 @@ async function executeFormSequence() {
   let optionSelected = false;
 
   // Phase 1: Match by user-defined keyword
-  if (targetKeyword !== "") {
+  if (targetKeyword && targetKeyword !== "") {
     for (let i = 1; i < locationDropdown.options.length; i++) {
       const text = locationDropdown.options[i].text;
       if (
@@ -263,7 +261,7 @@ async function executeFormSequence() {
       if (isOptionValid(text)) {
         locationDropdown.selectedIndex = i;
         optionSelected = true;
-        console.warn(`[BOT] Fallback location: ${text}`);
+        console.log(`[BOT] ✅ Fallback location selected: ${text}`);
         break;
       }
     }
@@ -272,10 +270,8 @@ async function executeFormSequence() {
   if (optionSelected) {
     locationDropdown.dispatchEvent(new Event("change", { bubbles: true }));
   } else {
-    console.warn(
-      "[BOT] No valid locations found. Refreshing to retry...",
-    );
-    setTimeout(() => window.location.reload(), CONFIG.RETRY_REFRESH_MS);
+    console.log("[BOT] Semua lokasi penuh atau jadwal sudah lewat. Menghentikan bot agar bisa dicek manual.");
+    alert("[BOT Makan Sehat] Semua lokasi penuh atau jadwal sudah terlewat! Silakan cek secara manual.");
     return;
   }
 
