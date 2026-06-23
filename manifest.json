@@ -1,23 +1,26 @@
 {
   "manifest_version": 3,
-  "name": "Food Truck War Bot",
+  "name": "Sobat FT",
   "version": "1.0",
-  "description": "Auto-refresh dan auto-solve custom CAPTCHA jam 10:00",
+  "description": "Auto-submit and Captcha tool for Food Truck Registration",
   "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": ["<all_urls>"],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Setel Lokasi Bot"
+    "default_title": "Sobat FT"
   },
   "icons": {
     "16": "icon.png",
     "48": "icon.png",
     "128": "icon.png"
   },
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["tesseract.min.js", "content.js"],
+      "js": ["content.js"],
       "run_at": "document_idle"
     }
   ]

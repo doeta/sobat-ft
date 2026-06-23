@@ -2,71 +2,76 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Bot War Settings</title>
+  <title>Sobat FT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --text-main: #111827;
-      --text-muted: #6b7280;
-      --border: #e5e7eb;
+      --primary: #000000;
+      --primary-hover: #333333;
+      --text-main: #111111;
+      --text-muted: #666666;
+      --border: #e5e5e5;
       --bg: #ffffff;
-      --bg-body: #f3f4f6;
+      --bg-body: #ffffff;
+      --font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: var(--font-family);
       width: 280px;
       margin: 0;
-      padding: 20px;
+      padding: 16px;
       background-color: var(--bg-body);
       color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
     }
-    .card {
-      background: var(--bg);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    }
-    h3 {
-      margin: 0 0 16px 0;
-      font-size: 16px;
-      font-weight: 600;
+    .header {
       text-align: center;
-      color: var(--text-main);
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
     }
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     label {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
       display: block;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
     }
     select {
       width: 100%;
       padding: 10px 12px;
       font-size: 13px;
+      font-family: var(--font-family);
       color: var(--text-main);
       background-color: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 4px;
       appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23111111'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 12px center;
-      background-size: 16px;
+      background-size: 14px;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: all 0.2s ease;
+      cursor: pointer;
     }
     select:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      box-shadow: 0 0 0 1px var(--primary);
     }
     button {
       width: 100%;
@@ -74,36 +79,51 @@
       background-color: var(--primary);
       color: white;
       border: none;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 500;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--font-family);
       cursor: pointer;
-      transition: background-color 0.2s, transform 0.1s;
+      transition: all 0.2s ease;
     }
     button:hover {
       background-color: var(--primary-hover);
     }
     button:active {
-      transform: scale(0.98);
+      transform: translateY(1px);
     }
+    button:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background-color: #f9f9f9;
+    }
+    
     #status {
-      margin-top: 12px;
-      font-size: 12px;
-      color: #059669;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--primary);
       text-align: center;
       opacity: 0;
       transition: opacity 0.3s ease;
       font-weight: 500;
-      height: 14px;
+      height: 12px;
     }
     #status.show {
       opacity: 1;
     }
+
     .status-card {
-      background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
+      border-radius: 4px;
+      padding: 10px 12px;
       margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
@@ -114,76 +134,218 @@
       font-weight: 600;
       color: var(--text-main);
     }
+    
+    /* Toggle Switch */
     .switch {
       position: relative;
       display: inline-block;
-      width: 44px;
-      height: 24px;
+      width: 40px;
+      height: 20px;
     }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
       position: absolute;
       cursor: pointer;
       top: 0; left: 0; right: 0; bottom: 0;
-      background-color: #ef4444; /* Merah untuk OFF */
+      background-color: #cccccc;
       transition: .3s;
-      border-radius: 24px;
+      border-radius: 20px;
     }
     .slider:before {
       position: absolute;
       content: "";
-      height: 18px;
-      width: 18px;
-      left: 3px;
-      bottom: 3px;
+      height: 16px;
+      width: 16px;
+      left: 2px;
+      bottom: 2px;
       background-color: white;
       transition: .3s;
       border-radius: 50%;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
     }
-    input:checked + .slider { background-color: #10b981; /* Hijau untuk ON */ }
+    input:checked + .slider { background-color: var(--primary); }
     input:checked + .slider:before { transform: translateX(20px); }
+
+    /* ---- CAPTCHA Section ---- */
+    .captcha-section {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .captcha-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .captcha-header label {
+      margin: 0;
+    }
+    .captcha-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .status-indicator {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 6px;
+      border-radius: 4px;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .status-indicator.pulse {
+      animation: pulse 1.5s infinite;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+    
+    .btn-refresh {
+      width: auto;
+      padding: 3px 6px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-refresh:hover {
+      background: #f5f5f5;
+    }
+
+    .captcha-img-wrapper {
+      text-align: center;
+      margin-bottom: 12px;
+      background: #f9f9f9;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .captcha-img-wrapper img {
+      max-width: 100%;
+      max-height: 60px;
+      border-radius: 2px;
+      display: block;
+      margin: 0 auto;
+    }
+    
+    .captcha-input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      text-align: center;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      margin-bottom: 10px;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+      color: var(--text-main);
+    }
+    .captcha-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    
+    .captcha-status {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 500;
+      min-height: 14px;
+      color: var(--text-muted);
+    }
+    .captcha-status.verified { color: var(--primary); font-weight: 600; }
+    .captcha-status.wrong { color: #d32f2f; }
+    .captcha-status.waiting { color: var(--text-muted); }
+    .captcha-status.validating { color: var(--text-main); }
+
     .footer {
       text-align: center;
-      margin-top: 15px;
-      font-size: 11px;
+      margin-top: 16px;
+      font-size: 10px;
       color: var(--text-muted);
-      letter-spacing: 0.03em;
-    }
-    .footer span {
-      color: #e25555;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h3>Bot Settings</h3>
+  
+  <div class="header">
+    <h3>Sobat FT</h3>
+  </div>
     
-    <div class="status-card">
-      <div class="status-text" id="statusLabel">Bot: NONAKTIF</div>
-      <label class="switch">
-        <input type="checkbox" id="botToggle">
-        <span class="slider"></span>
-      </label>
-    </div>
+  <div class="status-card">
+    <div class="status-text" id="statusLabel">Status: OFF</div>
+    <label class="switch">
+      <input type="checkbox" id="botToggle">
+      <span class="slider"></span>
+    </label>
+  </div>
 
-    <div class="form-group">
-      <label for="lokasi">Target Lokasi</label>
-      <select id="lokasi">
-        <option value="">Otomatis (Pilih teratas)</option>
-        <option value="pendopo fsm">Pendopo FSM</option>
-        <option value="auditorium imam">Auditorium Imam Bardjo</option>
-        <option value="parkir gedung sa-mwa">Halaman Parkir SA-MWA</option>
-        <option value="student center">Student Center</option>
-      </select>
-    </div>
+  <div class="form-group">
+    <label for="lokasi">Target Location</label>
+    <select id="lokasi">
+      <option value="">Auto Select (First Available)</option>
+      <option value="pendopo fsm">Pendopo FSM</option>
+      <option value="auditorium imam">Auditorium Imam Bardjo</option>
+      <option value="parkir gedung sa-mwa">Halaman Parkir SA-MWA</option>
+      <option value="student center">Student Center</option>
+    </select>
+  </div>
 
-    <button id="saveBtn">Simpan Pengaturan</button>
-    <div id="status">Pengaturan tersimpan</div>
+  <button id="saveBtn" class="btn-secondary">Save Settings</button>
+  <div id="status">Settings saved successfully.</div>
+
+  <!-- CAPTCHA Section -->
+  <div id="captchaSection" class="captcha-section">
+    <div class="captcha-header">
+      <label>Captcha Verification</label>
+      <div class="captcha-header-right">
+        <span class="status-indicator pulse" id="captchaBadge">Pending</span>
+        <button class="btn-refresh" id="captchaRefreshBtn" title="Refresh Captcha">Reload</button>
+      </div>
+    </div>
+    
+    <div class="captcha-img-wrapper">
+      <img id="captchaPreview" src="" alt="Loading CAPTCHA...">
+    </div>
+    
+    <input 
+      type="text" 
+      id="captchaAnswer" 
+      class="captcha-input" 
+      placeholder="ENTER CODE" 
+      autocomplete="off" 
+      maxlength="10"
+      spellcheck="false"
+    >
+    <button id="captchaSubmitBtn">Submit Captcha</button>
+    <div id="captchaStatus" class="captcha-status waiting">Awaiting user input...</div>
   </div>
 
   <div class="footer">
-    made with <span>❤️</span> by dutaadips
+    made with ♡ by @lucas.ayambali
   </div>
 
   <script src="popup.js"></script>

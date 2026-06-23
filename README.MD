@@ -1,39 +1,40 @@
 <div align="center">
-  <img src="icon.png" alt="Question Mark Cat Icon" width="128" height="128">
-  <h2>What is this?</h2>
-  <h1>Food Truck War Bot</h1>
+  <img src="icon.png" alt="Sobat FT Icon" width="128" height="128">
+  <h1>Sobat FT</h1>
+  <p><b>Ekstensi Auto-submit dan Captcha untuk Pendaftaran Food Truck</b></p>
 </div>
 
-A Google Chrome Extension designed to automate the registration process for the Food Truck War event. The bot automates page refreshing, intelligent location selection, Cloudflare verification handling, and CAPTCHA solving using local OCR (Tesseract.js).
+Ekstensi Google Chrome modern yang dirancang untuk mempermudah proses pendaftaran event Food Truck. Ekstensi ini mengotomatiskan refresh halaman, pemilihan lokasi secara cerdas, dan menyediakan UI yang mulus untuk memecahkan CAPTCHA gambar berbasis sesi langsung dari popup ekstensi.
 
-## Features
+## Fitur
 
-- **Automated Execution**: Executes form submission automatically at the designated target time.
-- **Intelligent Location Selection**: Automatically selects the preferred location while filtering out expired or full schedules. Includes a fallback mechanism.
-- **Cloudflare Handling**: Integrates specific delays to allow background Cloudflare verification to complete naturally.
-- **CAPTCHA Solver**: Utilizes Tesseract.js for fast, local optical character recognition to bypass image CAPTCHAs.
-- **Extension UI**: Includes a popup interface for easy target configuration and state toggling.
+- **Eksekusi Otomatis**: Menjalankan pengiriman formulir secara otomatis pada waktu target yang ditentukan (10:00).
+- **Pemilihan Lokasi Cerdas**: Memilih lokasi yang diinginkan secara otomatis sambil memfilter jadwal yang kedaluwarsa atau penuh. Dilengkapi dengan mekanisme fallback (cadangan).
+- **UI CAPTCHA Terintegrasi**: Mengekstrak gambar CAPTCHA langsung dari halaman pendaftaran dan menampilkannya dalam antarmuka popup minimalis yang modern, memungkinkan pengguna untuk menyelesaikannya tanpa mengganggu alur.
+- **Status Validasi Real-Time**: Popup ekstensi memberikan umpan balik langsung (Standby, Validating, Verified, Incorrect) yang tersinkronisasi dengan background script.
 
-## Installation
 
-1. Clone or download this repository to your local machine.
-2. Open Google Chrome and navigate to `chrome://extensions/`.
-3. Enable **Developer mode** in the top right corner.
-4. Click **Load unpacked** and select the directory containing this project.
+## Instalasi
 
-## Usage
+1. Clone atau unduh repositori ini ke komputer lokal Anda.
+2. Buka Google Chrome dan navigasikan ke `chrome://extensions/`.
+3. Aktifkan **Developer mode** (Mode Pengembang) di sudut kanan atas.
+4. Klik **Load unpacked** dan pilih direktori yang berisi proyek ini.
 
-1. Open the event registration page a few minutes before the target time.
-2. Click the extension icon in the Chrome toolbar to open the popup.
-3. Select your preferred target location from the dropdown menu.
-4. Toggle the bot status to **ACTIVE**.
-5. Leave the browser window open; the bot will automatically refresh the page and execute the form sequence at exactly 10:00 AM.
+## Cara Penggunaan
 
-## Configuration
+1. Buka halaman pendaftaran event (`form.undip.ac.id`) beberapa menit sebelum waktu target.
+2. Klik ikon ekstensi di toolbar Chrome untuk membuka popup **Sobat FT**.
+3. Pilih lokasi target pilihan Anda dari menu dropdown dan ubah status ke **ON**.
+4. Gambar CAPTCHA akan muncul di popup. Ketik karakter ke dalam kolom input dan klik **Submit Captcha**.
+5. Biarkan jendela browser terbuka; bot akan menyegarkan halaman secara otomatis, menerapkan jawaban CAPTCHA Anda, dan mengeksekusi urutan formulir tepat pada pukul 10:00.
+6. Jika CAPTCHA salah, popup akan memberi tahu Anda untuk memuat ulang dan mencoba lagi.
 
-Advanced timing configurations can be modified directly within `content.js` under the `CONFIG` object.
+## Konfigurasi
 
-## License
+Konfigurasi waktu tingkat lanjut (jam target, interval, batas percobaan ulang) dapat dimodifikasi secara langsung di dalam `content.js` di bawah objek `CONFIG`.
+
+## Lisensi
 
 MIT License
 
