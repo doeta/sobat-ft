@@ -161,22 +161,27 @@ async function validateCaptchaViaAjax(answer) {
 
 /**
  * Initializes the bot. Checks if current time has reached the target.
- * Before target: refresh page every 500ms.
- * At/after target: start form submission sequence.
+ * Before target: Wait quietly until the target time, then refresh ONCE.
+ * At/after target: Start form submission sequence.
  */
 function initializeBotProcess() {
   const now = new Date();
+  
+  // Calculate exact target time for today
+  const targetTime = new Date();
+  targetTime.setHours(CONFIG.TARGET_HOUR, CONFIG.TARGET_MINUTE, 0, 0);
 
-  const isBeforeTargetTime =
-    now.getHours() < CONFIG.TARGET_HOUR ||
-    (now.getHours() === CONFIG.TARGET_HOUR &&
-      now.getMinutes() < CONFIG.TARGET_MINUTE);
+  const timeUntilTarget = targetTime.getTime() - now.getTime();
 
-  if (isBeforeTargetTime) {
-    console.log(
-      `[BOT] Belum jam ${CONFIG.TARGET_HOUR}:${String(CONFIG.TARGET_MINUTE).padStart(2, "0")}. Refresh in ${CONFIG.REFRESH_INTERVAL_MS}ms...`,
-    );
-    setTimeout(() => window.location.reload(), CONFIG.REFRESH_INTERVAL_MS);
+  if (timeUntilTarget > 0) {
+    const secondsLeft = Math.floor(timeUntilTarget / 1000);
+    console.log(`[BOT] Belum jam ${CONFIG.TARGET_HOUR}:00. Menunggu dengan tenang selama ${secondsLeft} detik...`);
+    
+    // Set timer to refresh EXACTLY at 10:00:00
+    setTimeout(() => {
+      console.log("[BOT] ⏰ Waktu tiba! Me-refresh halaman...");
+      window.location.reload();
+    }, timeUntilTarget);
     return;
   }
 

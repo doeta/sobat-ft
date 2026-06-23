@@ -1,7 +1,7 @@
 <div align="center">
   <img src="icon.png" alt="Sobat FT Icon" width="128" height="128">
   <h1>Sobat FT</h1>
-  <p><b>Ekstensi Auto-submit dan Captcha untuk Pendaftaran Food Truck</b></p>
+  <p><b>Ekstensi Auto-submit dan Captcha untuk Pendaftaran Food Truck UNDIP</b></p>
 </div>
 
 Ekstensi Google Chrome modern yang dirancang untuk mempermudah proses pendaftaran event Food Truck. Ekstensi ini mengotomatiskan refresh halaman, pemilihan lokasi secara cerdas, dan menyediakan UI yang mulus untuk memecahkan CAPTCHA gambar berbasis sesi langsung dari popup ekstensi.
