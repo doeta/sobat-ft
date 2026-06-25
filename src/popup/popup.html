@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sobat FT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  
+  <div class="header">
+    <h3>Sobat FT</h3>
+  </div>
+    
+  <div class="status-card">
+    <div class="status-text" id="statusLabel">Status: OFF</div>
+    <label class="switch">
+      <input type="checkbox" id="botToggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="form-group">
+    <label for="lokasi">Target Location</label>
+    <select id="lokasi">
+      <option value="">Auto Select (First Available)</option>
+      <option value="pendopo fsm">Pendopo FSM</option>
+      <option value="auditorium imam">Auditorium Imam Bardjo</option>
+      <option value="parkir gedung sa-mwa">Halaman Parkir SA-MWA</option>
+      <option value="student center">Student Center</option>
+    </select>
+  </div>
+
+  <button id="saveBtn" class="btn-secondary">Save Settings</button>
+  <div id="status">Settings saved successfully.</div>
+
+  <!-- CAPTCHA Section -->
+  <div id="captchaSection" class="captcha-section">
+    <div class="captcha-header">
+      <label>Captcha Verification</label>
+      <div class="captcha-header-right">
+        <span class="status-indicator pulse" id="captchaBadge">Pending</span>
+        <button class="btn-refresh" id="captchaRefreshBtn" title="Refresh Captcha">Reload</button>
+      </div>
+    </div>
+    
+    <div class="captcha-img-wrapper">
+      <img id="captchaPreview" src="" alt="Loading CAPTCHA...">
+    </div>
+    
+    <input 
+      type="text" 
+      id="captchaAnswer" 
+      class="captcha-input" 
+      placeholder="ENTER CODE" 
+      autocomplete="off" 
+      maxlength="10"
+      spellcheck="false"
+    >
+    <button id="captchaSubmitBtn">Submit Captcha</button>
+    <div id="captchaStatus" class="captcha-status waiting">Awaiting user input...</div>
+  </div>
+
+  <div class="footer">
+    made with ♡ by @lucas.ayambali
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
