@@ -6,11 +6,12 @@
 
 Ekstensi Google Chrome modern yang dirancang untuk mempermudah proses pendaftaran event Food Truck. Ekstensi ini mengotomatiskan refresh halaman, pemilihan lokasi secara cerdas, dan menyediakan UI yang mulus untuk memecahkan CAPTCHA gambar berbasis sesi langsung dari popup ekstensi.
 
+
+### Video Tutorial
+https://github.com/user-attachments/assets/28050da0-8ccb-4df1-a94b-5437f27041a2
+
 ## Demo / Screenshot
-
 ![Sobat FT](assets/images/Sobat%20FT.png)
-
-![Demo GIF](https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGl5cDEzcTR4cDVrNHM4NWhxYWhtMDZxYWltM3plcndicjNyZ2xkNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l81k81N9znEqHYmtRz/giphy.gif)
 
 ## Fitur
 
@@ -36,9 +37,7 @@ Ekstensi Google Chrome modern yang dirancang untuk mempermudah proses pendaftara
 5. Biarkan jendela browser terbuka; bot akan menyegarkan halaman secara otomatis, menerapkan jawaban CAPTCHA Anda, dan mengeksekusi urutan formulir tepat pada pukul 10:00.
 6. Jika CAPTCHA salah, popup akan memberi tahu Anda untuk memuat ulang dan mencoba lagi.
 
-### Video Tutorial
 
-https://github.com/user-attachments/assets/28050da0-8ccb-4df1-a94b-5437f27041a2
 
 ## Konfigurasi
 
