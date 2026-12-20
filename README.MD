@@ -38,9 +38,7 @@ Ekstensi Google Chrome modern yang dirancang untuk mempermudah proses pendaftara
 
 ### Video Tutorial
 
-<video src="assets/videos/sobat-ft.mp4" controls width="100%"></video>
-
-> Jika pemutar video tidak muncul, tonton langsung melalui tautan berikut: [Tonton Video Cara Penggunaan](assets/videos/sobat-ft.mp4).
+https://github.com/user-attachments/assets/28050da0-8ccb-4df1-a94b-5437f27041a2
 
 ## Konfigurasi
 
